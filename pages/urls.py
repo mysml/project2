@@ -8,8 +8,4 @@ urlpatterns = [
     path('index.html', views.index, name='index'),
     path('about', views.about, name='about'),
     path('about.html', views.about, name='about'),
-    path('listings', views.listings, name='listings'),
-    path('listings.html', views.listings, name='listings'),
-    path('listing', views.listing, name='listing'),
-    path('listing.html', views.listing, name='listing'),
 ]
