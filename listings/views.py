@@ -1,13 +1,19 @@
 from django.shortcuts import render
 from .models import Listing
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 # from django.http import HttpResponse
 #
 # def index(request):
 #    return HttpResponse("<h1>Hello World!!</h1>")
 
 def listings(request):
-    listings = Listing.objects.all()
-    context = {"listings":listings}
+    #listings = Listing.objects.all()
+    #listings = Listing.objects.order_by('list_date').filter(is_published=True)
+    listings = Listing.objects.filter(is_published=True)
+    paginator=Paginator(listings,3)
+    page=request.GET.get('page')
+    paged_listings=paginator.get_page(page)
+    context = {"listings":paged_listings}
     return render(request,'listings/listings.html',context)
 
 def listing(request):
