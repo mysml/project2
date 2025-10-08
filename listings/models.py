@@ -1,13 +1,14 @@
 from django.db import models
 from datetime import datetime
 from doctors.models import Doctor
+from . choices import district_choices, room_choices, night_choices
 
 # Create your models here.
 class Listing(models.Model):
     doctor = models.ForeignKey(Doctor, on_delete=models.DO_NOTHING)
     title = models.CharField(max_length=200)
     address = models.CharField(max_length=200,default='address ..')
-    district = models.CharField(max_length=50,default='district ..')
+    district = models.CharField(max_length=50,choices=district_choices.items())
     description = models.TextField(blank = True)
     services = models.CharField(max_length=200,default='services ..')
     service = models.IntegerField(default=1)
