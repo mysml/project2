@@ -44,6 +44,7 @@ DJANGO_APP = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
     'debug_toolbar',
+    'taggit'
 ]
 
 APPLICATION_APP = [
@@ -153,3 +154,5 @@ INTERNAL_IPS = [
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
+
+TAGGIT_CASE_INSENSITIVE = True
