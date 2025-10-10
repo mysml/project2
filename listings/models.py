@@ -4,6 +4,11 @@ from doctors.models import Doctor
 from . choices import district_choices, room_choices, rooms_choices
 from taggit.managers import TaggableManager
 
+class Subject(models.Model):
+    name = models.CharField(max_length=200)
+
+    def __str__(self):
+        return self.name
 
 # Create your models here.
 class Listing(models.Model):
@@ -14,9 +19,9 @@ class Listing(models.Model):
     description = models.TextField(blank = True)
     services = TaggableManager(verbose_name='Services')
     service = models.IntegerField(default=1)
-    screens = models.CharField(max_length=200,default='screens ..')
+    room_type = models.CharField(max_length=200,choices=room_choices.items())
     screen = models.IntegerField(default=1)
-    professionals = models.CharField(max_length=200,default='professionals ..')
+    professionals = models.ManyToManyField(Subject, blank=True)
     professional = models.IntegerField(default=1)
     rooms = models.CharField(max_length=2, choices=rooms_choices.items())
     photo_main = models.ImageField(upload_to='photos/%Y/%m/%d/')
