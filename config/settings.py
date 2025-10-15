@@ -46,14 +46,16 @@ DJANGO_APP = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
     'debug_toolbar',
-    'taggit'
+    'taggit',
+    'widget_tweaks'
 ]
 
 APPLICATION_APP = [
     'pages.apps.PagesConfig',
     'listings.apps.ListingsConfig',
     'doctors.apps.DoctorsConfig',
-    'accounts.apps.AccountsConfig'
+    'accounts.apps.AccountsConfig',
+    'contacts.apps.ContactsConfig',
 ]
 
 INSTALLED_APPS = DJANGO_APP + APPLICATION_APP
@@ -98,7 +100,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'clinic',
         'USER': 'postgres',
-        'PASSWORD': 'pwd',
+        'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': 'localhost',
         'PORT': '5432',
     }
@@ -164,3 +166,13 @@ MESSAGE_TAGS = {
     messages.ERROR: 'danger',
     messages.SUCCESS: 'success',
 }
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'  # Replace with your email provider's SMTP host (e.g., smtp.gmail.com)
+EMAIL_PORT = 587  # Common ports are 587 (TLS) or 465 (SSL)
+EMAIL_USE_TLS = True  # Set to True for TLS, False for SSL (and adjust port accordingly)
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')  # Your email address for sending
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')  # Your email password or app-specific password
+#EMAIL_HOST_USER = 'your_email@example.com'  # Your email address for sending
+#EMAIL_HOST_PASSWORD = 'your_app_password'  # Your email password or app-specific password
+DEFAULT_FROM_EMAIL = 'your_email@example.com' # Default sender address
